@@ -29,6 +29,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
     
 }
+//test to check CI
 app.UseHttpsRedirection();
 app.UseExceptionHandler();
 app.MapPaymentEndpoint();   
