@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ExternalAPI.Tests/ExternalAPI.Tests.csproj" Id="0cd11e1e-7dd9-4123-ba4d-5c56bc7007e6" />
+  <Project Path="ExternalAPI/ExternalAPI.csproj" />
+</Solution>
