@@ -44,7 +44,7 @@ namespace ExternalAPI.Tests
 
             //Assert
             Assert.True(result.IsSuccess);
-            Assert.Equal("txn_123", result.Value.TransactionId);
+            Assert.Equal("txn_1234", result.Value.TransactionId);
 
 
         }
