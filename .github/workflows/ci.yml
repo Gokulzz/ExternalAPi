@@ -34,9 +34,9 @@ jobs:
    - name: Publish Application
      if: github.ref == 'refs/heads/master'
      run: >
-           dotnet publish ExternalAPI/ExternalAPI.cs.proj -c Release --no build -o ./publish  
+           dotnet publish ExternalAPI/ExternalAPI.cs.proj -c Release --no-build -o ./publish  
 
-   - name: Upload Artifacts
+   - name: Upload Artifact
      if: github.ref == 'refs/heads/master'
      uses: actions/upload-artifact@v4
      with:
