@@ -30,3 +30,17 @@ jobs:
 
    - name: Run tests  
      run: dotnet test -c Release --no-build   
+
+   - name: Publish Application
+     if: github.ref == 'refs/heads/master'
+     run: >
+           dotnet publish ExternalAPI/ExternalAPI.cs.proj -c Release --no build -o ./publish  
+
+   - name: Upload Artifacts
+     if: github.ref == 'refs/heads/master'
+     uses: actions/upload-artifact@v4
+     with:
+       name: ExternalAPI-${{github.sha}}
+       path: ./publish
+       retention-days: 30
+       if-no-files-found: error
