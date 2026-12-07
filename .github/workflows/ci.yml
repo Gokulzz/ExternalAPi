@@ -44,3 +44,32 @@ jobs:
        path: ./publish
        retention-days: 30
        if-no-files-found: error
+
+  deploy:
+     needs: build-and-test
+     if: github.ref == 'refs/heads/master'
+     runs-on: ubuntu-latest
+
+     permissions:
+      contents: read
+      id-token: write
+
+     steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: ExternalAPI-${{ github.sha }}
+          path: ./artifact
+
+      - name: Authenticate with Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: 'gokul-external-api'
+          package: ./artifact
