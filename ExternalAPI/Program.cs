@@ -1,5 +1,6 @@
 using ExternalAPI;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.Formatters;
 using Microsoft.Extensions.Http.Resilience;
 using System.Runtime;
 using System.Transactions;
@@ -19,6 +20,7 @@ builder.Services.AddHttpClient<IPaymentGateway, PaymentGatewayClient>(options =>
 }).AddStandardResilienceHandler();
 
 builder.Services.AddScoped<PaymentService>();
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
@@ -33,6 +35,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseExceptionHandler();
 app.MapPaymentEndpoint();   
+app.UseHealthChecks("/health"); 
 
 
 app.Run();
