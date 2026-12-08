@@ -23,6 +23,18 @@ namespace ExternalAPI
                 return Results.Ok(paymentResult.Value); 
             })
             .WithName("CreatePayment");
+
+            endpoints.MapGet("/api/payments", (PaymentService paymentService, CancellationToken cancellationToken) =>
+            {
+                var paymentResult = paymentService.GetPaymentsAsync(cancellationToken);
+                if (paymentResult.IsFailure)
+                {
+                    return Results.Problem(paymentResult.Error.Message, paymentResult.Error.Code);
+                }
+                return Results.Ok(paymentResult.Value);
+            })
+            .WithName("GetPayment");
+
             return endpoints;
         }
     }

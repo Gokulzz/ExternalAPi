@@ -2,6 +2,7 @@
 using System.Net.Http.Json;
 using System.Net;
 using Microsoft.AspNetCore.Mvc;
+using Moq;
 
 namespace ExternalAPI.Tests
 {
@@ -99,6 +100,20 @@ namespace ExternalAPI.Tests
             var result = await paymentGateway.CreatePaymentAsync(paymentRequest, "key123", CancellationToken.None);
             Assert.True(result.IsFailure);
             Assert.Equal("Payment_Provider_Unavailable", result.Error.Code);
+        }
+
+        [Fact]
+        public async Task GetPayment_ReturnsListOfPayments()
+        {
+            //Arrange
+            var paymentGatewaryMock = new Mock<IPaymentGateway>();
+            var paymentService = new PaymentService(paymentGatewaryMock.Object);
+            //Act   
+            var result = paymentService.GetPaymentsAsync(CancellationToken.None);   
+            //Assert
+            Assert.True(result.IsSuccess);  
+            Assert.Equal(2, result.Value.Count);    
+
         }
 
     }
