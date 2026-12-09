@@ -14,6 +14,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
+builder.Logging.AddAzureWebAppDiagnostics();
 builder.Services.AddHttpClient<IPaymentGateway, PaymentGatewayClient>(options =>
 {
     options.BaseAddress = new Uri(builder.Configuration["PaymentsAPI:BaseUrl"] ?? throw new InvalidOperationException("PaymentsAPI:BaseUrl is not configured."));
