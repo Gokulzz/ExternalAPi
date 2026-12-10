@@ -1,9 +1,7 @@
 using ExternalAPI;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Mvc.Formatters;
-using Microsoft.Extensions.Http.Resilience;
-using System.Runtime;
-using System.Transactions;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,10 +13,17 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Logging.AddAzureWebAppDiagnostics();
-builder.Services.AddHttpClient<IPaymentGateway, PaymentGatewayClient>(options =>
+builder.Services.AddOptions<PaymentAPIOptions>()
+    .Bind(builder.Configuration.GetSection(PaymentAPIOptions.Name))
+    .Validate(options => Uri.TryCreate(options.BaseUrl, UriKind.Absolute, out _), "BaseUrl must be a valid absolute URL.")
+    .ValidateOnStart();
+builder.Services.AddHttpClient<IPaymentGateway, PaymentGatewayClient>((serviceProvider, client) =>
 {
-    options.BaseAddress = new Uri(builder.Configuration["PaymentsAPI:BaseUrl"] ?? throw new InvalidOperationException("PaymentsAPI:BaseUrl is not configured."));
-}).AddStandardResilienceHandler();
+    var options = serviceProvider.GetRequiredService<IOptions<PaymentAPIOptions>>().Value;
+    client.BaseAddress = new Uri(options.BaseUrl);
+
+})
+.AddStandardResilienceHandler();
 
 builder.Services.AddScoped<PaymentService>();
 builder.Services.AddHealthChecks();
