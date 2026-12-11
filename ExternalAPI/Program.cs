@@ -1,10 +1,15 @@
+using Azure.Monitor.OpenTelemetry.AspNetCore;
 using ExternalAPI;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
 
 var builder = WebApplication.CreateBuilder(args);
-
+if (builder.Environment.IsProduction())
+{
+    builder.Services.AddOpenTelemetry()
+        .UseAzureMonitor();
+}
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
